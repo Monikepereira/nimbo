@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test'
  */
 
 async function search(page: Page) {
-  await page.goto('/#/home')
+  await page.goto('#/home')
   // From já começa em Dublin. To: London, todos os aeroportos.
   await page.getByRole('combobox', { name: /to/i }).fill('London')
   await page.getByRole('option', { name: /London \(All airports\)/ }).click()
@@ -70,7 +70,7 @@ test('reserva inteira até Booking confirmed e My trips', async ({ page }) => {
   const amount = await pay(page)
 
   // A reserva aparece em My trips.
-  await page.goto('/#/trips')
+  await page.goto('#/trips')
   await expect(page.getByText('London').first()).toBeVisible()
   expect(amount).toMatch(/^€\d+/)
 })
@@ -94,14 +94,14 @@ test('computador: depois de pagar, as etapas voltam a ficar fechadas', async ({ 
   await pickFlights(page)
   await extrasAndDetails(page)
   await pay(page)
-  await page.goto('/#/home')
+  await page.goto('#/home')
   const steps = page.getByRole('list', { name: 'Booking steps' })
   await expect(steps.getByText('Fare, not available yet')).toBeAttached()
   await expect(steps.getByText('Payment, not available yet')).toBeAttached()
 })
 
 test('teclado: Esc fecha o painel de passageiros e volta o foco', async ({ page }) => {
-  await page.goto('/#/home')
+  await page.goto('#/home')
   const toggle = page.locator('[aria-controls="passengers-panel"]')
   await toggle.click()
   await expect(page.locator('#passengers-panel')).toBeVisible()

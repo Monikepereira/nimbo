@@ -11,11 +11,12 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:5185',
+    // NIMBO_URL testa o site no ar, ex.: NIMBO_URL=https://monikepereira.github.io/nimbo/ npm run test:e2e
+    baseURL: process.env.NIMBO_URL ?? 'http://localhost:5185/',
     trace: 'retain-on-failure',
   },
   // Usa o servidor de teste se já estiver ligado; senão, liga um.
-  webServer: {
+  webServer: process.env.NIMBO_URL ? undefined : {
     command: 'npm run dev',
     url: 'http://localhost:5185',
     reuseExistingServer: true,
