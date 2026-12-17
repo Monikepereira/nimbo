@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+/* Tokens do design system "Nimbo design system" (artifact). Mudou lá, muda aqui. */
+@theme {
+  --font-sans: 'Figtree', system-ui, sans-serif;
+
+  --color-navy-900: #121d42;
+  --color-navy-700: #1b2b5e;
+  --color-navy-500: #3a4a85;
+  --color-navy-200: #c9d2ee;
+  --color-navy-50: #eef1fa;
+
+  --color-orange-900: #7a2010;
+  --color-orange-800: #9a3015;
+  --color-orange-500: #e8553d;
+  --color-orange-100: #fde4de;
+
+  --color-ink: #1a1f2e;
+  --color-ink-muted: #474f63;
+  --color-border-field: #8a93ad;
+  --color-line: #d9deec;
+  --color-surface: #f7f8fc;
+  --color-surface-raised: #ffffff;
+  /* fundo atrás da caixa do app, só em telas com mais de 1440 px */
+  --color-backdrop: #e4e7f0;
+
+  --color-error: #9e1c14;
+  --color-error-strong: #7f1710;
+  --color-error-soft: #fee4e2;
+  --color-success: #0f5e3a;
+  --color-success-strong: #0a4a2d;
+  --color-success-soft: #ddf3e6;
+  --color-warning: #6b4100;
+  --color-warning-soft: #fff1cc;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* tamanhos de texto: [tamanho, altura da linha] */
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-h1: 28px;
+  --text-h1--line-height: 36px;
+  --text-h2: 22px;
+  --text-h2--line-height: 30px;
+  --text-h3: 18px;
+  --text-h3--line-height: 26px;
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+  --text-small: 14px;
+  --text-small--line-height: 22px;
+  --text-price: 24px;
+  --text-price--line-height: 30px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+@media (min-width: 90rem) {
+  body {
+    background: var(--color-backdrop);
+  }
+}
+
+/* sem palavra sozinha na última linha, em todo o app (é herdado) */
+body {
+  text-wrap: pretty;
+}
+
+/* nunca quebrar no hífen */
+body {
+  hyphens: manual;
+}
+
+/* foco visível: contorno de 2 px em navy-700 com 2 px de folga */
+:focus-visible {
+  outline: 2px solid var(--color-navy-700);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,10 @@
+# Servidor pequeno do Nimbo Assistant (Cloudflare Workers, plano grátis).
+# Guarda a chave do Gemini (segredo GEMINI_API_KEY, nunca neste arquivo) e conversa com ele.
+name = "nimbo-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+# Sites que podem usar o assistente: o app local e o GitHub Pages.
+ALLOWED_ORIGINS = "http://localhost:5185,https://monikepereira.github.io"

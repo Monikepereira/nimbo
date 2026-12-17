@@ -1,0 +1,14 @@
+# Só o código vai para o GitHub. Notas, marca e instruções ficam só no Mac.
+notas/
+marca/
+CLAUDE.md
+.claude/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.wrangler/
+.dev.vars
+.env*
+*.local
+.DS_Store
